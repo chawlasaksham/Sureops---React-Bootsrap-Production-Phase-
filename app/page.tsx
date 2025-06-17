@@ -959,9 +959,47 @@ export default function Page() {
                     </div>
                 </div>
 
+                <div className="px-4 mb-6" data-oid="quick-actions">
+                    <h3
+                        className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3"
+                        data-oid="zt5i1k."
+                    >
+                        QUICK ACTIONS
+                    </h3>
+                    <div className="space-y-2" data-oid="b_k-6d:">
+                        <button
+                            className="w-full flex items-center px-3 py-2 text-sm text-gray-600 hover:bg-gray-100 rounded-md"
+                            data-oid="3k3:a90"
+                        >
+                            <span className="text-lg mr-3" data-oid="d6y2tn6">
+                                💬
+                            </span>
+                            {!sidebarCollapsed && <span data-oid="zssm3ji">New Chat</span>}
+                        </button>
+                        <button
+                            className="w-full flex items-center px-3 py-2 text-sm text-gray-600 hover:bg-gray-100 rounded-md"
+                            data-oid="co9zon6"
+                        >
+                            <span className="text-lg mr-3" data-oid="hog_24.">
+                                📄
+                            </span>
+                            {!sidebarCollapsed && <span data-oid="ueqj3yt">Upload Document</span>}
+                        </button>
+                        <button
+                            className="w-full flex items-center px-3 py-2 text-sm text-gray-600 hover:bg-gray-100 rounded-md"
+                            data-oid="4:0-nx."
+                        >
+                            <span className="text-lg mr-3" data-oid=".xa9dbw">
+                                🎤
+                            </span>
+                            {!sidebarCollapsed && <span data-oid="4h34dza">Voice Recording</span>}
+                        </button>
+                    </div>
+                </div>
+
                 <nav className="mt-8" data-oid="e6ifb1t">
                     <div className="px-4 space-y-2" data-oid="bnr5pif">
-                        {sidebarItems.map((item) => (
+                        {sidebarItems.slice(3).map((item) => (
                             <button
                                 key={item.id}
                                 onClick={() => setCurrentPage(item.id)}
@@ -980,10 +1018,43 @@ export default function Page() {
                                         {item.label}
                                     </span>
                                 )}
+                                {item.id === 'chat' && !sidebarCollapsed && (
+                                    <span
+                                        className="ml-auto bg-blue-500 text-white text-xs rounded-full px-2 py-1"
+                                        data-oid="d8hie8w"
+                                    >
+                                        3
+                                    </span>
+                                )}
                             </button>
                         ))}
                     </div>
                 </nav>
+
+                <div className="absolute bottom-4 left-4 right-4" data-oid="ai-assistant">
+                    {!sidebarCollapsed && (
+                        <div
+                            className="bg-green-50 border border-green-200 rounded-lg p-3"
+                            data-oid="c_qkm32"
+                        >
+                            <div className="flex items-center mb-2" data-oid="piz0-76">
+                                <div
+                                    className="w-2 h-2 bg-green-500 rounded-full mr-2"
+                                    data-oid="6tnpero"
+                                ></div>
+                                <span
+                                    className="text-sm font-medium text-green-800"
+                                    data-oid="eg03-u3"
+                                >
+                                    AI Assistant
+                                </span>
+                            </div>
+                            <p className="text-xs text-green-600" data-oid="y-6:3f.">
+                                Online & Ready
+                            </p>
+                        </div>
+                    )}
+                </div>
             </div>
 
             {/* Main Content */}
@@ -993,97 +1064,711 @@ export default function Page() {
                     <div className="px-6 py-4 flex items-center justify-between" data-oid="8yl5h2u">
                         <div data-oid="3xdf:uv">
                             <h1 className="text-2xl font-bold text-gray-900" data-oid="1qo03d1">
-                                My Projects
+                                Projects
                             </h1>
-                            <p className="text-gray-600" data-oid="3w3hg1a">
-                                Manage and organize your document projects
-                            </p>
                         </div>
                         <button
                             className="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition-colors"
                             data-oid="upl:ufd"
                         >
-                            + New Project
+                            Create New
                         </button>
                     </div>
                 </header>
 
-                {/* Projects Content */}
-                <main className="p-6" data-oid="o_oru0u">
-                    {/* Search */}
-                    <div className="mb-6" data-oid="bej_x7:">
-                        <input
-                            type="text"
-                            placeholder="Search projects..."
-                            className="w-full max-w-md px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                            data-oid="cp-o.eo"
-                        />
-                    </div>
-
-                    {/* Projects Grid */}
-                    {projects.length > 0 ? (
-                        <div
-                            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
-                            data-oid="i7np.0m"
-                        >
-                            {projects.map((project) => (
-                                <div
-                                    key={project.id}
-                                    className="bg-white rounded-lg shadow-sm border border-gray-200 p-6 hover:shadow-md transition-shadow"
-                                    data-oid="re7kp3:"
-                                >
-                                    <h3
-                                        className="text-lg font-semibold text-gray-900 mb-2"
-                                        data-oid=":r2f2ez"
-                                    >
-                                        {project.name}
-                                    </h3>
-                                    <p className="text-gray-600 text-sm mb-4" data-oid="bett76k">
-                                        {project.description}
-                                    </p>
-                                    <p className="text-xs text-gray-500 mb-4" data-oid="vynh33g">
-                                        Last updated: {project.lastUpdated}
-                                    </p>
-
-                                    <div className="flex space-x-2" data-oid="gcpzy58">
-                                        <button
-                                            className="flex-1 px-3 py-2 border border-blue-600 text-blue-600 rounded-md hover:bg-blue-50 transition-colors text-sm"
-                                            data-oid="2490zun"
-                                        >
-                                            Open
-                                        </button>
-                                        <button
-                                            className="flex-1 px-3 py-2 border border-red-600 text-red-600 rounded-md hover:bg-red-50 transition-colors text-sm"
-                                            data-oid="4m7h:hx"
-                                        >
-                                            Delete
-                                        </button>
-                                    </div>
-                                </div>
-                            ))}
-                        </div>
-                    ) : (
-                        <div className="text-center py-12" data-oid="hnhr38k">
-                            <div className="text-6xl text-gray-300 mb-4" data-oid="jpe_h20">
-                                📁
+                {/* Stats Cards */}
+                <div className="px-6 py-4 bg-white border-b border-gray-200" data-oid="jvek3cl">
+                    <div className="flex space-x-6" data-oid="f.8tswc">
+                        <div className="flex flex-col items-center" data-oid="j3fi3d5">
+                            <div className="text-2xl font-bold text-gray-900" data-oid="z08ksu5">
+                                4
                             </div>
-                            <h3
-                                className="text-lg font-medium text-gray-900 mb-2"
-                                data-oid="g_c.e4j"
+                            <div className="text-sm text-gray-500" data-oid="b_xmzx.">
+                                In Progress
+                            </div>
+                            <div className="text-xs text-orange-500" data-oid="1cd00b0">
+                                +2
+                            </div>
+                        </div>
+                        <div className="flex flex-col items-center" data-oid="45srz-v">
+                            <div className="text-2xl font-bold text-gray-900" data-oid="x4_7wso">
+                                1
+                            </div>
+                            <div className="text-sm text-gray-500" data-oid="v.9mr7r">
+                                On Hold
+                            </div>
+                            <div className="text-xs text-green-500" data-oid="--b1law">
+                                -3
+                            </div>
+                        </div>
+                        <div className="flex flex-col items-center" data-oid="06ykok8">
+                            <div className="text-2xl font-bold text-gray-900" data-oid="pybxmkn">
+                                1
+                            </div>
+                            <div className="text-sm text-gray-500" data-oid="2clf4:a">
+                                Drafts
+                            </div>
+                        </div>
+                        <div className="flex flex-col items-center" data-oid="wl82tx3">
+                            <div className="text-2xl font-bold text-gray-900" data-oid="s_h2l62">
+                                2
+                            </div>
+                            <div className="text-sm text-gray-500" data-oid=":p1cln5">
+                                Completed
+                            </div>
+                            <div className="text-xs text-green-500" data-oid="rt19kbc">
+                                +21
+                            </div>
+                        </div>
+                        <div
+                            className="flex flex-col items-center bg-blue-600 text-white px-4 py-2 rounded-lg"
+                            data-oid="nmodtwe"
+                        >
+                            <div className="text-2xl font-bold" data-oid="o8:aetf">
+                                8
+                            </div>
+                            <div className="text-sm" data-oid="nfn7g-4">
+                                All
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                {/* Search and Filters */}
+                <div className="px-6 py-4 bg-white border-b border-gray-200" data-oid="2fm-dpb">
+                    <div className="flex items-center justify-between" data-oid="n_4umvz">
+                        <div className="flex items-center space-x-4" data-oid=":of5dxu">
+                            <div className="relative" data-oid="7ip8z4b">
+                                <input
+                                    type="text"
+                                    placeholder="Search"
+                                    className="pl-10 pr-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                                    data-oid="vv5rzy8"
+                                />
+
+                                <span
+                                    className="absolute left-3 top-2.5 text-gray-400"
+                                    data-oid="301unfp"
+                                >
+                                    🔍
+                                </span>
+                            </div>
+                            <select
+                                className="px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                data-oid="y02ay:a"
                             >
-                                No projects yet
-                            </h3>
-                            <p className="text-gray-600 mb-6" data-oid="w1a:ho2">
-                                You have no projects yet. Start by creating a new one.
-                            </p>
+                                <option data-oid="yx:vbxp">All status</option>
+                                <option data-oid="s52132:">In Progress</option>
+                                <option data-oid="z11uac8">On Hold</option>
+                                <option data-oid="nlj3fg0">Completed</option>
+                                <option data-oid=":82iuw-">Draft</option>
+                            </select>
                             <button
-                                className="bg-blue-600 text-white px-6 py-2 rounded-md hover:bg-blue-700 transition-colors"
-                                data-oid="qee-dww"
+                                className="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700"
+                                data-oid="egj472q"
                             >
-                                Create Your First Project
+                                Search
+                            </button>
+                            <button
+                                className="text-blue-600 hover:text-blue-700"
+                                data-oid="fksta3i"
+                            >
+                                Advanced search
                             </button>
                         </div>
-                    )}
+                        <div className="flex items-center space-x-2" data-oid="y9_k8.1">
+                            <button
+                                className="p-2 border border-gray-300 rounded-md hover:bg-gray-50"
+                                data-oid="dqo6ith"
+                            >
+                                <span className="text-gray-600" data-oid="qg78v-r">
+                                    ⊞
+                                </span>
+                            </button>
+                            <button
+                                className="p-2 border border-gray-300 rounded-md hover:bg-gray-50"
+                                data-oid="pna1onn"
+                            >
+                                <span className="text-gray-600" data-oid="8g8z-n1">
+                                    ☰
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                {/* Projects Table */}
+                <main className="p-6" data-oid="o_oru0u">
+                    <div
+                        className="bg-white rounded-lg shadow-sm overflow-hidden"
+                        data-oid="rprfvr:"
+                    >
+                        <table className="w-full" data-oid="a76bb3k">
+                            <thead
+                                className="bg-gray-50 border-b border-gray-200"
+                                data-oid="l.pn37a"
+                            >
+                                <tr data-oid="fu6:1b-">
+                                    <th
+                                        className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+                                        data-oid="rk23mue"
+                                    >
+                                        Project Number
+                                    </th>
+                                    <th
+                                        className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+                                        data-oid="wyg35m3"
+                                    >
+                                        Name
+                                    </th>
+                                    <th
+                                        className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+                                        data-oid="475:4a0"
+                                    >
+                                        Due Date
+                                    </th>
+                                    <th
+                                        className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+                                        data-oid="xez0i-i"
+                                    >
+                                        Lead
+                                    </th>
+                                    <th
+                                        className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+                                        data-oid="zbgj_a9"
+                                    >
+                                        Location
+                                    </th>
+                                    <th
+                                        className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+                                        data-oid=".hdkj9."
+                                    >
+                                        Status
+                                    </th>
+                                    <th
+                                        className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+                                        data-oid="t:_c5pq"
+                                    >
+                                        Actions
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody className="bg-white divide-y divide-gray-200" data-oid="ifx7q80">
+                                <tr className="hover:bg-gray-50" data-oid="5vlegfp">
+                                    <td className="px-6 py-4 whitespace-nowrap" data-oid="9.fm-2w">
+                                        <button
+                                            className="text-blue-600 hover:text-blue-800 font-medium"
+                                            data-oid="ewjlgcu"
+                                        >
+                                            #20256204-123
+                                        </button>
+                                    </td>
+                                    <td
+                                        className="px-6 py-4 whitespace-nowrap text-sm text-gray-900"
+                                        data-oid="ac.n_-p"
+                                    >
+                                        Opening Session 4
+                                    </td>
+                                    <td
+                                        className="px-6 py-4 whitespace-nowrap text-sm text-gray-900"
+                                        data-oid="3gv.hty"
+                                    >
+                                        07/05/2023
+                                    </td>
+                                    <td className="px-6 py-4 whitespace-nowrap" data-oid="ly_jw2n">
+                                        <div className="flex items-center" data-oid="-4g.r1.">
+                                            <div
+                                                className="w-6 h-6 bg-yellow-400 rounded-full mr-2"
+                                                data-oid="o6-jhzy"
+                                            ></div>
+                                            <span
+                                                className="text-sm text-gray-900"
+                                                data-oid="5ntyxko"
+                                            >
+                                                Maria Houselight
+                                            </span>
+                                        </div>
+                                    </td>
+                                    <td
+                                        className="px-6 py-4 whitespace-nowrap text-sm text-gray-900"
+                                        data-oid="4qpev9s"
+                                    >
+                                        London, UK
+                                    </td>
+                                    <td className="px-6 py-4 whitespace-nowrap" data-oid="c02wy0a">
+                                        <span
+                                            className="px-2 py-1 text-xs font-medium bg-green-100 text-green-800 rounded-full"
+                                            data-oid="2zkramw"
+                                        >
+                                            In Progress
+                                        </span>
+                                    </td>
+                                    <td className="px-6 py-4 whitespace-nowrap" data-oid="5n0ues4">
+                                        <button
+                                            className="text-blue-600 hover:text-blue-800 text-sm"
+                                            data-oid="r-8rh5i"
+                                        >
+                                            View Details
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr className="hover:bg-gray-50" data-oid="fgshxnc">
+                                    <td className="px-6 py-4 whitespace-nowrap" data-oid="-019:hy">
+                                        <button
+                                            className="text-blue-600 hover:text-blue-800 font-medium"
+                                            data-oid="zong4c4"
+                                        >
+                                            #20364312-987
+                                        </button>
+                                    </td>
+                                    <td
+                                        className="px-6 py-4 whitespace-nowrap text-sm text-gray-900"
+                                        data-oid="x13m514"
+                                    >
+                                        Park Residence
+                                    </td>
+                                    <td
+                                        className="px-6 py-4 whitespace-nowrap text-sm text-gray-900"
+                                        data-oid="lq.tfb6"
+                                    >
+                                        26/10/2023
+                                    </td>
+                                    <td className="px-6 py-4 whitespace-nowrap" data-oid="tiz22n5">
+                                        <div className="flex items-center" data-oid="k_zrl7l">
+                                            <div
+                                                className="w-6 h-6 bg-orange-400 rounded-full mr-2"
+                                                data-oid="rx.g:e:"
+                                            ></div>
+                                            <span
+                                                className="text-sm text-gray-900"
+                                                data-oid="mtt:6n:"
+                                            >
+                                                Duong Hai
+                                            </span>
+                                        </div>
+                                    </td>
+                                    <td
+                                        className="px-6 py-4 whitespace-nowrap text-sm text-gray-900"
+                                        data-oid="doxo-j2"
+                                    >
+                                        New York, USA
+                                    </td>
+                                    <td className="px-6 py-4 whitespace-nowrap" data-oid="dn1tzlx">
+                                        <span
+                                            className="px-2 py-1 text-xs font-medium bg-green-100 text-green-800 rounded-full"
+                                            data-oid="syyj4rp"
+                                        >
+                                            In Progress
+                                        </span>
+                                    </td>
+                                    <td className="px-6 py-4 whitespace-nowrap" data-oid="vkmns:-">
+                                        <button
+                                            className="text-blue-600 hover:text-blue-800 text-sm"
+                                            data-oid="evqo6hh"
+                                        >
+                                            View Details
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr className="hover:bg-gray-50" data-oid="zyoz:_e">
+                                    <td className="px-6 py-4 whitespace-nowrap" data-oid="dt0d94.">
+                                        <button
+                                            className="text-blue-600 hover:text-blue-800 font-medium"
+                                            data-oid="a2uc9r2"
+                                        >
+                                            #20352763-314
+                                        </button>
+                                    </td>
+                                    <td
+                                        className="px-6 py-4 whitespace-nowrap text-sm text-gray-900"
+                                        data-oid="to86vz_"
+                                    >
+                                        CP - Coco Palms
+                                    </td>
+                                    <td
+                                        className="px-6 py-4 whitespace-nowrap text-sm text-gray-900"
+                                        data-oid="vqzzm_a"
+                                    >
+                                        16/08/2023
+                                    </td>
+                                    <td className="px-6 py-4 whitespace-nowrap" data-oid="zympiy0">
+                                        <div className="flex items-center" data-oid="3zrpj65">
+                                            <div
+                                                className="w-6 h-6 bg-orange-600 rounded-full mr-2"
+                                                data-oid="zcphu-m"
+                                            ></div>
+                                            <span
+                                                className="text-sm text-gray-900"
+                                                data-oid="qxd1df8"
+                                            >
+                                                Theresa Murphy
+                                            </span>
+                                        </div>
+                                    </td>
+                                    <td
+                                        className="px-6 py-4 whitespace-nowrap text-sm text-gray-900"
+                                        data-oid="r65bt9h"
+                                    >
+                                        Miami, USA
+                                    </td>
+                                    <td className="px-6 py-4 whitespace-nowrap" data-oid="a-0-bmz">
+                                        <span
+                                            className="px-2 py-1 text-xs font-medium bg-gray-100 text-gray-800 rounded-full"
+                                            data-oid="5nqhv49"
+                                        >
+                                            Draft
+                                        </span>
+                                    </td>
+                                    <td className="px-6 py-4 whitespace-nowrap" data-oid="i8.3-f:">
+                                        <button
+                                            className="text-blue-600 hover:text-blue-800 text-sm"
+                                            data-oid="6i.--w1"
+                                        >
+                                            View Details
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr className="hover:bg-gray-50" data-oid="xoahsdt">
+                                    <td className="px-6 py-4 whitespace-nowrap" data-oid="fv8n4cs">
+                                        <button
+                                            className="text-blue-600 hover:text-blue-800 font-medium"
+                                            data-oid="eo88o6d"
+                                        >
+                                            #20335162-921
+                                        </button>
+                                    </td>
+                                    <td
+                                        className="px-6 py-4 whitespace-nowrap text-sm text-gray-900"
+                                        data-oid="66:-da1"
+                                    >
+                                        MA - Mapletree Arc
+                                    </td>
+                                    <td
+                                        className="px-6 py-4 whitespace-nowrap text-sm text-gray-900"
+                                        data-oid="2n:n19f"
+                                    >
+                                        28/10/2023
+                                    </td>
+                                    <td className="px-6 py-4 whitespace-nowrap" data-oid="eyz.ogh">
+                                        <div className="flex items-center" data-oid="7of.lel">
+                                            <div
+                                                className="w-6 h-6 bg-gray-800 rounded-full mr-2"
+                                                data-oid="coonmr5"
+                                            ></div>
+                                            <span
+                                                className="text-sm text-gray-900"
+                                                data-oid="dso05wm"
+                                            >
+                                                Melissa Morris
+                                            </span>
+                                        </div>
+                                    </td>
+                                    <td
+                                        className="px-6 py-4 whitespace-nowrap text-sm text-gray-900"
+                                        data-oid="k2b8rhi"
+                                    >
+                                        Seattle, USA
+                                    </td>
+                                    <td className="px-6 py-4 whitespace-nowrap" data-oid="b5ij707">
+                                        <span
+                                            className="px-2 py-1 text-xs font-medium bg-blue-100 text-blue-800 rounded-full"
+                                            data-oid="w9ej5e-"
+                                        >
+                                            Completed
+                                        </span>
+                                    </td>
+                                    <td className="px-6 py-4 whitespace-nowrap" data-oid="t4jlqgg">
+                                        <button
+                                            className="text-blue-600 hover:text-blue-800 text-sm"
+                                            data-oid="lej56ff"
+                                        >
+                                            View Details
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr className="hover:bg-gray-50" data-oid="r4e0hg3">
+                                    <td className="px-6 py-4 whitespace-nowrap" data-oid="8xntg5-">
+                                        <button
+                                            className="text-blue-600 hover:text-blue-800 font-medium"
+                                            data-oid="gvcx74l"
+                                        >
+                                            #20251123-812
+                                        </button>
+                                    </td>
+                                    <td
+                                        className="px-6 py-4 whitespace-nowrap text-sm text-gray-900"
+                                        data-oid="4e95e9v"
+                                    >
+                                        Suites at Orchard
+                                    </td>
+                                    <td
+                                        className="px-6 py-4 whitespace-nowrap text-sm text-gray-900"
+                                        data-oid="zzvgnvn"
+                                    >
+                                        18/09/2012
+                                    </td>
+                                    <td className="px-6 py-4 whitespace-nowrap" data-oid="3i4ylm:">
+                                        <div className="flex items-center" data-oid="n7_nzho">
+                                            <div
+                                                className="w-6 h-6 bg-orange-600 rounded-full mr-2"
+                                                data-oid=".thaypv"
+                                            ></div>
+                                            <span
+                                                className="text-sm text-gray-900"
+                                                data-oid="gc3wv_t"
+                                            >
+                                                Ba Eun An
+                                            </span>
+                                        </div>
+                                    </td>
+                                    <td
+                                        className="px-6 py-4 whitespace-nowrap text-sm text-gray-900"
+                                        data-oid="ru1z7ek"
+                                    >
+                                        Paris, FR
+                                    </td>
+                                    <td className="px-6 py-4 whitespace-nowrap" data-oid="airy6ow">
+                                        <span
+                                            className="px-2 py-1 text-xs font-medium bg-green-100 text-green-800 rounded-full"
+                                            data-oid="l5-at4c"
+                                        >
+                                            In Progress
+                                        </span>
+                                    </td>
+                                    <td className="px-6 py-4 whitespace-nowrap" data-oid=":g:p5pq">
+                                        <button
+                                            className="text-blue-600 hover:text-blue-800 text-sm"
+                                            data-oid="-7hslsi"
+                                        >
+                                            View Details
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr className="hover:bg-gray-50" data-oid="wi9uogc">
+                                    <td className="px-6 py-4 whitespace-nowrap" data-oid="x0izv25">
+                                        <button
+                                            className="text-blue-600 hover:text-blue-800 font-medium"
+                                            data-oid="v6aq7h:"
+                                        >
+                                            #20356567-019
+                                        </button>
+                                    </td>
+                                    <td
+                                        className="px-6 py-4 whitespace-nowrap text-sm text-gray-900"
+                                        data-oid="oor1tz9"
+                                    >
+                                        YG - Yunnan Gardens
+                                    </td>
+                                    <td
+                                        className="px-6 py-4 whitespace-nowrap text-sm text-gray-900"
+                                        data-oid="jdttkl5"
+                                    >
+                                        16/08/2023
+                                    </td>
+                                    <td className="px-6 py-4 whitespace-nowrap" data-oid="ee_7pcm">
+                                        <div className="flex items-center" data-oid="pzt72-3">
+                                            <div
+                                                className="w-6 h-6 bg-yellow-400 rounded-full mr-2"
+                                                data-oid="x4n:vg1"
+                                            ></div>
+                                            <span
+                                                className="text-sm text-gray-900"
+                                                data-oid="ect_r0x"
+                                            >
+                                                Marie Smith
+                                            </span>
+                                        </div>
+                                    </td>
+                                    <td
+                                        className="px-6 py-4 whitespace-nowrap text-sm text-gray-900"
+                                        data-oid="k963u1r"
+                                    >
+                                        San Jose, CR
+                                    </td>
+                                    <td className="px-6 py-4 whitespace-nowrap" data-oid="loven:2">
+                                        <span
+                                            className="px-2 py-1 text-xs font-medium bg-yellow-100 text-yellow-800 rounded-full"
+                                            data-oid="k6fk_la"
+                                        >
+                                            On Hold
+                                        </span>
+                                    </td>
+                                    <td className="px-6 py-4 whitespace-nowrap" data-oid="xant6ju">
+                                        <button
+                                            className="text-blue-600 hover:text-blue-800 text-sm"
+                                            data-oid="5wup2pk"
+                                        >
+                                            View Details
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr className="hover:bg-gray-50" data-oid="85q0vtr">
+                                    <td className="px-6 py-4 whitespace-nowrap" data-oid="rcrbq7u">
+                                        <button
+                                            className="text-blue-600 hover:text-blue-800 font-medium"
+                                            data-oid=".cj2qre"
+                                        >
+                                            #20362387-331
+                                        </button>
+                                    </td>
+                                    <td
+                                        className="px-6 py-4 whitespace-nowrap text-sm text-gray-900"
+                                        data-oid="hodwfan"
+                                    >
+                                        TC - The Casablanca
+                                    </td>
+                                    <td
+                                        className="px-6 py-4 whitespace-nowrap text-sm text-gray-900"
+                                        data-oid="39c5b0n"
+                                    >
+                                        16/09/2023
+                                    </td>
+                                    <td className="px-6 py-4 whitespace-nowrap" data-oid="y6pofsp">
+                                        <div className="flex items-center" data-oid="ps8wax:">
+                                            <div
+                                                className="w-6 h-6 bg-blue-500 rounded-full mr-2"
+                                                data-oid="p1uw3-9"
+                                            ></div>
+                                            <span
+                                                className="text-sm text-gray-900"
+                                                data-oid="lz02pp8"
+                                            >
+                                                Gabriel Mitchell
+                                            </span>
+                                        </div>
+                                    </td>
+                                    <td
+                                        className="px-6 py-4 whitespace-nowrap text-sm text-gray-900"
+                                        data-oid="2p-cbke"
+                                    >
+                                        Ho Chi Minh, VT
+                                    </td>
+                                    <td className="px-6 py-4 whitespace-nowrap" data-oid="tyh1_gz">
+                                        <span
+                                            className="px-2 py-1 text-xs font-medium bg-green-100 text-green-800 rounded-full"
+                                            data-oid="c7ze5it"
+                                        >
+                                            In Progress
+                                        </span>
+                                    </td>
+                                    <td className="px-6 py-4 whitespace-nowrap" data-oid="a0bealo">
+                                        <button
+                                            className="text-blue-600 hover:text-blue-800 text-sm"
+                                            data-oid="j-9mb2j"
+                                        >
+                                            View Details
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr className="hover:bg-gray-50" data-oid="if6emqc">
+                                    <td className="px-6 py-4 whitespace-nowrap" data-oid="_qmem2l">
+                                        <button
+                                            className="text-blue-600 hover:text-blue-800 font-medium"
+                                            data-oid="da6mx.k"
+                                        >
+                                            #20352373-391
+                                        </button>
+                                    </td>
+                                    <td
+                                        className="px-6 py-4 whitespace-nowrap text-sm text-gray-900"
+                                        data-oid="6dk-.es"
+                                    >
+                                        OP - One Peninsula
+                                    </td>
+                                    <td
+                                        className="px-6 py-4 whitespace-nowrap text-sm text-gray-900"
+                                        data-oid="rcajqc:"
+                                    >
+                                        16/08/2022
+                                    </td>
+                                    <td className="px-6 py-4 whitespace-nowrap" data-oid="xl9rh:_">
+                                        <div className="flex items-center" data-oid="m8wf-ek">
+                                            <div
+                                                className="w-6 h-6 bg-blue-500 rounded-full mr-2"
+                                                data-oid="ye5b_k-"
+                                            ></div>
+                                            <span
+                                                className="text-sm text-gray-900"
+                                                data-oid="tu::wl4"
+                                            >
+                                                Anna Johnson
+                                            </span>
+                                        </div>
+                                    </td>
+                                    <td
+                                        className="px-6 py-4 whitespace-nowrap text-sm text-gray-900"
+                                        data-oid="pwnmpz9"
+                                    >
+                                        Den Haag, NL
+                                    </td>
+                                    <td className="px-6 py-4 whitespace-nowrap" data-oid="kp0lr0s">
+                                        <span
+                                            className="px-2 py-1 text-xs font-medium bg-blue-100 text-blue-800 rounded-full"
+                                            data-oid="iuc334b"
+                                        >
+                                            Completed
+                                        </span>
+                                    </td>
+                                    <td className="px-6 py-4 whitespace-nowrap" data-oid="3q5q_ms">
+                                        <button
+                                            className="text-blue-600 hover:text-blue-800 text-sm"
+                                            data-oid="rk00ftv"
+                                        >
+                                            View Details
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    {/* Pagination */}
+                    <div className="flex items-center justify-between mt-6" data-oid="vhzgntp">
+                        <div className="text-sm text-gray-700" data-oid="elx:_lw">
+                            1 to 10 of 8 projects
+                        </div>
+                        <div className="flex items-center space-x-2" data-oid=".6h1.db">
+                            <button
+                                className="px-3 py-1 border border-gray-300 rounded-md text-sm hover:bg-gray-50"
+                                data-oid="_y1b55n"
+                            >
+                                1
+                            </button>
+                            <button
+                                className="px-3 py-1 border border-gray-300 rounded-md text-sm hover:bg-gray-50"
+                                data-oid="i2fu4fc"
+                            >
+                                2
+                            </button>
+                            <button
+                                className="px-3 py-1 border border-gray-300 rounded-md text-sm hover:bg-gray-50"
+                                data-oid="syvmyah"
+                            >
+                                3
+                            </button>
+                            <button
+                                className="px-3 py-1 border border-gray-300 rounded-md text-sm hover:bg-gray-50"
+                                data-oid="mu-dipu"
+                            >
+                                4
+                            </button>
+                            <span className="px-2" data-oid="mv0y069">
+                                ...
+                            </span>
+                            <button
+                                className="px-3 py-1 border border-gray-300 rounded-md text-sm hover:bg-gray-50"
+                                data-oid="r7ofea3"
+                            >
+                                10
+                            </button>
+                            <button
+                                className="px-3 py-1 border border-gray-300 rounded-md text-sm hover:bg-gray-50"
+                                data-oid="l_y-clp"
+                            >
+                                →
+                            </button>
+                        </div>
+                    </div>
                 </main>
             </div>
         </div>
