@@ -1,25 +1,40 @@
-# Onlook Starter Template
+# Menu Maintenance Demo
 
-<p align="center">
-  <img src="app/favicon.ico" />
-</p>
+A React + React-Bootstrap demo app for Menu Maintenance CRUD with authentication.
 
-This is an [Onlook](https://onlook.com/) project set up with
-[Next.js](https://nextjs.org/), [TailwindCSS](https://tailwindcss.com/) and
-[ShadCN](https://ui.shadcn.com).
+## Features
+- Sign Up / Sign In (JWT Auth, API)
+- Menu Maintenance (CRUD, in-memory)
+- Responsive, modern UI (React-Bootstrap)
+- Toasts, modals, validation
 
-## Getting Started
+## Setup
 
-First, run the development server:
+1. **Install dependencies:**
+   ```bash
+   npm install
+   ```
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+2. **Run the app:**
+   ```bash
+   npm run dev
+   ```
 
-Open [http://localhost:3000](http://localhost:3000) in Onlook to see the result.
+3. **Auth API Base URL:**
+   - `http://157.66.191.31:34530/back/`
+
+4. **Tech Stack:**
+   - React (latest)
+   - React-Bootstrap
+   - react-router-dom
+
+## Project Structure
+
+- `src/components/` — UI components (Navbar, Sidebar, Table, Modals, etc.)
+- `src/pages/` — Pages (MenuMaintenance, SignIn, SignUp)
+- `src/services/` — API logic (auth, menu)
+- `src/styles/` — Custom styles (if needed)
+
+---
+
+**All menu data is stored in-memory for demo. Auth uses real API.**
