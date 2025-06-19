@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Form, Button, Container, Row, Col, Card } from 'react-bootstrap';
 import { useNavigate, Link } from 'react-router-dom';
-import { signUp, storeToken } from '../services/authService';
+import { signUp, setCurrentUser } from '../services/authService';
 import ToastAlert from '../components/ToastAlert';
 
 const SignUp = () => {
@@ -17,7 +17,7 @@ const SignUp = () => {
     setError('');
     try {
       const res = await signUp(form);
-      storeToken(res.token);
+      setCurrentUser(JSON.stringify(res));
       setShowToast(true);
       setTimeout(() => navigate('/MenuMaintenance'), 1000);
     } catch (err) {

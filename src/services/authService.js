@@ -1,3 +1,5 @@
+import { setCurrentUser, getCurrentUser, getToken, removeCurrentUser } from '../utils/tokenService';
+
 const BASE_URL = 'http://157.66.191.31:34530/back';
 
 export async function signUp({ email, password, name }) {
@@ -7,7 +9,9 @@ export async function signUp({ email, password, name }) {
     body: JSON.stringify({ email, password, name }),
   });
   if (!res.ok) throw new Error('Registration failed');
-  return res.json();
+  const data = await res.json();
+  setCurrentUser(JSON.stringify(data));
+  return data;
 }
 
 export async function signIn({ email, password }) {
@@ -17,17 +21,9 @@ export async function signIn({ email, password }) {
     body: JSON.stringify({ email, password }),
   });
   if (!res.ok) throw new Error('Login failed');
-  return res.json();
+  const data = await res.json();
+  setCurrentUser(JSON.stringify(data));
+  return data;
 }
 
-export function storeToken(token) {
-  localStorage.setItem('authToken', token);
-}
-
-export function removeToken() {
-  localStorage.removeItem('authToken');
-}
-
-export function getToken() {
-  return localStorage.getItem('authToken');
-}
+export { setCurrentUser, getCurrentUser, getToken, removeCurrentUser };
