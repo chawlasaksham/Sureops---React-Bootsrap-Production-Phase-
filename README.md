@@ -16,8 +16,8 @@ A React + React-Bootstrap demo app for Menu Maintenance CRUD with authentication
    ```
 
 2. **Run the app:**
-   ```bash
-   npm run dev
+```bash
+npm run dev
    ```
 
 3. **Auth API Base URL:**
