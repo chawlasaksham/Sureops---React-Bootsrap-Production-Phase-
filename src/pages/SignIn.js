@@ -11,6 +11,7 @@ import {
   Nav,
 } from 'react-bootstrap';
 import { FaGoogle, FaGithub } from 'react-icons/fa';
+import { setCurrentUser } from '../utils/tokenService';
 
 const mockUser = {
   name: 'Demo User',
@@ -49,7 +50,7 @@ const SignIn = () => {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
-  const handleLogin = (e) => {
+  const handleLogin = async (e) => {
     e.preventDefault();
     setError('');
     setLoading(true);
@@ -58,12 +59,27 @@ const SignIn = () => {
       setLoading(false);
       return;
     }
-    // Store mock user in localStorage
-    localStorage.setItem('CurrentUser', JSON.stringify({ ...mockUser, email }));
-    setTimeout(() => {
+    try {
+      const response = await fetch(`${process.env.REACT_APP_API_URL}token/session`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password })
+      });
+      if (!response.ok) {
+        const err = await response.json();
+        setError(err.message || 'Login failed');
+        setLoading(false);
+        return;
+      }
+      const responseData = await response.json();
+      console.log('Login response:', responseData);
+      setCurrentUser(JSON.stringify(responseData.item));
       setLoading(false);
       navigate('/dashboard');
-    }, 500);
+    } catch (err) {
+      setError('Network error. Please try again.');
+      setLoading(false);
+    }
   };
 
   const handleSignUp = () => {

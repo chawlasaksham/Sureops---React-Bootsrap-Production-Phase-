@@ -1,6 +1,18 @@
 import React from 'react';
 import { Container, Row, Col, Dropdown } from 'react-bootstrap';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link, useLocation } from 'react-router-dom';
+import { FaHome, FaTh, FaFileAlt, FaCog } from 'react-icons/fa';
+
+const NavIcon = ({ to, icon: Icon, title }) => {
+  const location = useLocation();
+  const isActive = location.pathname === to;
+  return (
+    <Link to={to} title={title} className="d-flex flex-column align-items-center" style={{ color: isActive ? '#4285F4' : '#6c757d', textDecoration: 'none' }}>
+      <Icon size={24} />
+      <span style={{ fontSize: '12px' }}>{title}</span>
+    </Link>
+  );
+};
 
 const Navbar = () => {
   const navigate = useNavigate();
@@ -24,18 +36,20 @@ const Navbar = () => {
             }}>D</div>
             <span style={{ fontWeight: 700, fontSize: 20, color: '#222', letterSpacing: 0.5 }}>CloudnSure</span>
           </Col>
-          {/* Welcome message and subtitle */}
-          <Col className="d-none d-md-block text-center">
-            <div style={{ fontWeight: 700, fontSize: 24, color: '#222' }}>Welcome back! <span role="img" aria-label="wave">👋</span></div>
-            <div style={{ color: '#7b7b7b', fontSize: 16 }}>Ready to explore your documents with AI assistance</div>
+          {/* Icons */}
+          <Col className="d-flex justify-content-center gap-4">
+            <NavIcon to="/dashboard" icon={FaHome} title="Home" />
+            <NavIcon to="/admin/dashboard-runner-all" icon={FaTh} title="Dashboard" />
+            <NavIcon to="/reportrunner" icon={FaFileAlt} title="Reports" />
+            <NavIcon to="/setup" icon={FaCog} title="Setup" />
           </Col>
           {/* User and notifications */}
           <Col xs="auto" className="d-flex align-items-center justify-content-end">
-            {/* Notification icon */}
-            <div className="position-relative me-3" style={{ fontSize: 22, color: '#888', cursor: 'pointer' }}>
+            {/* Notification icon (removed) */}
+            {/* <div className="position-relative me-3" style={{ fontSize: 22, color: '#888', cursor: 'pointer' }}>
               <span role="img" aria-label="notifications">🔒</span>
               <span style={{ position: 'absolute', top: -6, right: -6, background: '#ef4444', color: '#fff', borderRadius: '50%', fontSize: 12, width: 18, height: 18, display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 600 }}>3</span>
-            </div>
+            </div> */}
             {/* User dropdown */}
             <Dropdown align="end">
               <Dropdown.Toggle variant="link" className="p-0 d-flex align-items-center border-0 shadow-none" style={{ textDecoration: 'none' }}>
@@ -43,7 +57,7 @@ const Navbar = () => {
                   width: 36, height: 36, background: '#4285F4', borderRadius: '50%', color: '#fff', fontWeight: 700,
                   fontSize: 16, display: 'flex', alignItems: 'center', justifyContent: 'center', marginRight: 8
                 }}>{initials}</div>
-                <span style={{ fontWeight: 500, color: '#222', fontSize: 16 }}>{user.name || 'Admin User'}</span>
+                <span style={{ fontWeight: 500, color: '#222', fontSize: 16 }}>{user.email}</span>
                 <span style={{ marginLeft: 6, fontSize: 16, color: '#888' }}>▼</span>
               </Dropdown.Toggle>
               <Dropdown.Menu>

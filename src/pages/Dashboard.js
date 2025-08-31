@@ -1,7 +1,5 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Container, Row, Col, Card, Button, Form, Badge, ListGroup } from 'react-bootstrap';
-import Sidebar from '../components/Sidebar';
-import AppNavbar from '../components/Navbar';
 
 const quickStats = [
   { label: 'Total Documents', value: 47 },
@@ -15,17 +13,9 @@ const recentActivity = [
   { icon: '💬', text: 'Started new conversation', detail: 'Research Paper Discussion', time: '1hr ago' },
 ];
 
-const Dashboard = () => (
+const Dashboard = () => {
+  return (
   <>
-    <AppNavbar />
-    <Container fluid>
-      <Row>
-        <Col xs={12} md={3} lg={2} className="p-0">
-          <Sidebar />
-        </Col>
-        <Col xs={12} md={9} lg={10} className="p-4">
-          <h2 className="fw-bold mb-3">Welcome back! <span role="img" aria-label="wave">👋</span></h2>
-          <p className="text-muted mb-4">Ready to explore your documents with AI assistance</p>
           <Row>
             <Col md={8}>
               <Card className="mb-4">
@@ -120,10 +110,8 @@ const Dashboard = () => (
               </Card>
             </Col>
           </Row>
-        </Col>
-      </Row>
-    </Container>
   </>
 );
+};
 
 export default Dashboard;

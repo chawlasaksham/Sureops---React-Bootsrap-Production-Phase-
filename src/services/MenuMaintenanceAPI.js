@@ -3,6 +3,7 @@ import apiService from '../APIRequestService/APIService';
 export const fetchMenuItems = async () => {
   try {
     const response = await apiService.get('/api1/submenu1');
+    console.log('response: ', response);
     if (response.status !== 200) {
       throw new Error(`Error: ${response.status}`);
     }
@@ -116,4 +117,18 @@ export const deleteSubmenuItem = async (submenuId) => {
   } catch (error) {
     throw error;
   }
-}; 
+};
+
+export const getByUsrGrpId = async (usrgrp) => {
+    if (!usrgrp) {
+        console.error("Error: usrgrp is not defined or is null.");
+        return null;
+    }
+    console.log("Calling getByUsrGrpId with:", usrgrp);
+    try {
+        const response = await apiService.get(`/api1/getusracces1/${usrgrp}`);
+        return response.data;
+    } catch (error) {
+        throw error;
+    }
+};
